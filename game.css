@@ -1,0 +1,87 @@
+* {box-sizing:border-box}
+body {
+  margin:0; height:100vh; height:100dvh; overflow:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display:grid; place-items:center; background:#201449 url(sky.png) center/100% 100%;
+  image-rendering:pixelated; user-select:none; -webkit-user-select:none;
+  touch-action:none; -webkit-tap-highlight-color:transparent;
+  color:#fff6e5; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+main {
+  position:relative; font-size:min(.17vw,.263dvh,3.8px);
+  width:576em; height:376em;
+}
+h1,canvas,button,.options,.hint {position:absolute}
+h1 {left:0; top:50%; transform:translateY(-53%); margin:0; text-align:center; width:140em; font-size:1em}
+img {display:block; width:100%; pointer-events:none}
+h1 span {
+  font-size:9em; display:flex; align-items:center; justify-content:center; gap:.8em;
+  font-weight:900; letter-spacing:.22em; padding-left:.22em; margin-top:.55em;
+  text-shadow:0 .14em #55165b, 0 .22em #260e3c, .08em 0 #260e3c, -.08em 0 #260e3c;
+}
+h1 span::before,h1 span::after {
+  content:''; width:.48em; height:.48em; background:#ffd45b; transform:rotate(45deg);
+  box-shadow:.11em .11em #a12263;
+}
+#game {
+  width:244em; height:344em; top:6em; left:166em; cursor:pointer;
+  background:url(table.png) center/100% 100%;
+  filter:drop-shadow(0 3em 0 #180b38bb) drop-shadow(0 5em 15em #140e4080);
+}
+#score {top:94em;right:18em; width:112em; height:148em; filter:drop-shadow(0 2em 0 #17093299)}
+.options {top:252em; right:18em; width:112em}
+button {
+  display:grid; place-items:center; border:1.5em solid #1d103e;
+  height:28em; width:52em; color:#ffedc4; background:#553293;
+  font-size:1em; border-radius:6em; padding:0; cursor:pointer; touch-action:none;
+  box-shadow:inset 0 -3em #31206d,inset 0 1.5em #d69dff,inset 0 0 0 1.5em #9c69de,0 1.5em #220d43;
+}
+#pause {left:0}
+#sound {right:0}
+svg {width:14em; height:14em; fill:currentColor; shape-rendering:crispEdges; filter:drop-shadow(0 1em #23113f)}
+.mute,[aria-pressed="false"] .waves,[data-side] {display:none}
+[aria-pressed="false"] .mute {display:block}
+button:active,button.pressed {transform:translateY(1.5em); background:#41216e}
+@media (hover:hover){button:hover {background:#7854bb}}
+:focus-visible {outline:2px solid #ffeb8d; outline-offset:2px}
+.hint {
+  bottom:.6em; left:50%; transform:translateX(-50%); white-space:nowrap;
+  font-size:6.2em; font-weight:800; text-shadow:0 .12em .2em #12072f,0 .1em #1f0940;
+  display:flex; align-items:center; gap:.5em;
+}
+kbd {
+  background:#2d194c; color:#ffebda; font:bold 1em/1.4 monospace; padding:0 .42em;
+  border-radius:.3em; box-shadow:0 0 0 1px #c095cb,0 .17em #9c699f;
+}
+@media (max-aspect-ratio:5/4) {
+  main {font-size:min(.246vw,.26dvh); width:394em}
+  #game {left:150em}
+  h1 {top:12em; transform:none; width:119em; left:8em}
+  #score {top:167em;right:auto;left:12em}
+  .options {top:325em;right:auto;left:12em}
+  .hint {left:69%}
+}
+@media (pointer:coarse), (max-height:520px) {
+  .hint {display:none}
+  main {height:356em}
+}
+@media (max-aspect-ratio:4/5) {
+  body {background-size:auto 100%}
+  main {
+    font-size:min(.396vw,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 459));
+    width:244em; height:449em
+  }
+  h1 {top:0;left:1em;width:57em}
+  h1 span,.hint {display:none}
+  #score {top:4em;left:62em;width:182em;height:50em}
+  #game {top:61em;left:0}
+  .options {top:412em;width:74em;left:85em}
+  button {height:36em; width:35em}
+  [data-side] {display:grid; top:412em; width:80em; color:transparent; background:#c63975;
+    box-shadow:inset 0 -4em #882660,inset 0 2em #ffcca1,inset 0 0 0 2em #ff7495,0 2em #210b3c}
+  [data-side]::before {content:''; border-style:solid; border-color:transparent #fff4d7 transparent transparent; border-width:7em 11em 7em 0;filter:drop-shadow(0 2em #8e2358)}
+  [data-side="0"] {left:0}
+  [data-side="1"] {right:0}
+  [data-side="1"]::before {transform:rotate(180deg)}
+}
+video {position:fixed; inset:0; width:100%; height:100%; object-fit:cover; background:#361245 url(durian.webp) center/cover}
